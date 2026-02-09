@@ -1,0 +1,20 @@
+.responsive-align-right {
+    text-align: center;
+}
+
+.responsive-align-left {
+    text-align: center;
+}
+
+/* A partir de 768px, alinha ao centro */
+@media screen and (min-width: 768px) {
+    .responsive-align-right {
+        text-align: right;
+    }
+}
+
+@media screen and (min-width: 768px) {
+    .responsive-align-left {
+        text-align: left;
+    }
+}

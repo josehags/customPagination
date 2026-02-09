@@ -1,0 +1,142 @@
+<template>
+     <div class="slds-var-m-top_large slds-var-m-bottom_large">
+        <div class="slds-grid slds-wrap slds-grid_align-spread">
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 responsive-align-left slds-var-m-bottom_small">
+                <span class="slds-text-body_regular"
+              >{recordStart} - {recordEnd} de {totalRecords}</span
+            >
+            </div>
+
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 slds-text-align_center slds-var-m-bottom_small">
+                <button
+                    class="slds-button button-style"
+                    disabled={isPreviousDisabled}
+                    onclick={handlePreviousPage}
+                >
+                    <lightning-icon
+                        icon-name="utility:chevronleft"
+                        alternative-text="Anterior"
+                        class="slds-current-color icon-pagination"
+                    ></lightning-icon>
+                </button>
+  
+            <template for:each={pagesToShow} for:item="page">
+                <template if:true={page.isEllipsis}>
+                    <span key={page.pageNumber} class="dots">. . .</span>
+                </template>
+                <template if:false={page.isEllipsis}>
+                    <button
+                        key={page.pageNumber}
+                        class={page.className}
+                        style="margin: 0 10px"
+                        data-page={page.pageNumber}
+                        onclick={handlePageClick}
+                    >
+                        {page.pageNumber}
+                    </button>
+                </template>
+            </template>
+  
+            <button
+                class="slds-button button-style"
+                disabled={isNextDisabled}
+                onclick={handleNextPage}
+            >
+                <lightning-icon
+                    icon-name="utility:chevronright"
+                    alternative-text="Próxima"
+                    class="slds-current-color icon-pagination"
+                ></lightning-icon>
+            </button>
+            </div>
+
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 responsive-align-right slds-var-m-bottom_small">
+                <label for="pageSize" style="margin-right: 10px"
+                >Registros por página:</label
+            >
+            <select
+                id="pageSize"
+                onchange={handlePageSizeChange}
+                style="padding: 5px"
+            >
+            <template for:each={pageSizeOptions} for:item="option">
+                <option key={option.value} value={option.value} selected={option.selected}>
+                    {option.value}
+                </option>
+            </template>
+            </select>
+            </div>
+        </div>
+    </div>
+    <!-- <div
+        class="slds-var-m-top_large slds-var-m-bottom_large"
+        style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        "
+    >
+        <div style="flex-basis: 165px"></div>
+  
+        <div style="margin-right: 1rem">
+            <button
+                class="slds-button button-style"
+                disabled={isPreviousDisabled}
+                onclick={handlePreviousPage}
+            >
+                <lightning-icon
+                    icon-name="utility:chevronleft"
+                    alternative-text="Anterior"
+                    class="slds-current-color icon-pagination"
+                ></lightning-icon>
+            </button>
+  
+            <template for:each={pagesToShow} for:item="page">
+                <template if:true={page.isEllipsis}>
+                    <span key={page.pageNumber} class="dots">. . .</span>
+                </template>
+                <template if:false={page.isEllipsis}>
+                    <button
+                        key={page.pageNumber}
+                        class={page.className}
+                        style="margin: 0 10px"
+                        data-page={page.pageNumber}
+                        onclick={handlePageClick}
+                    >
+                        {page.pageNumber}
+                    </button>
+                </template>
+            </template>
+  
+            <button
+                class="slds-button button-style"
+                disabled={isNextDisabled}
+                onclick={handleNextPage}
+            >
+                <lightning-icon
+                    icon-name="utility:chevronright"
+                    alternative-text="Próxima"
+                    class="slds-current-color icon-pagination"
+                ></lightning-icon>
+            </button>
+        </div>
+  
+        <div style="flex-basis: 190px">
+            <label for="pageSize" style="margin-right: 10px"
+                >Registros por página:</label
+            >
+            <select
+                id="pageSize"
+                onchange={handlePageSizeChange}
+                style="padding: 5px"
+            >
+            <template for:each={pageSizeOptions} for:item="option">
+                <option key={option.value} value={option.value} selected={option.selected}>
+                    {option.value}
+                </option>
+            </template>
+            </select>
+        </div>
+    </div> -->
+  </template>
